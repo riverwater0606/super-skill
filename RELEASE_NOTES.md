@@ -33,8 +33,8 @@ future model versions or prompts.
 
 ## Known Residual Risks
 
-- A public repository still needs the maintainer's preferred release target and
-  license posture confirmed.
+- A public repository still needs the maintainer's preferred release target
+  created. The package is prepared with an MIT license.
 - Live model behavior can drift; keep fixture checks and live-eval scoring in
   the release process.
 - The showcase video is bundled locally; if the target platform has file-size

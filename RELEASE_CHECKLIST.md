@@ -9,7 +9,7 @@ marketplace, or shared skill registry.
 - [ ] No absolute local paths appear in public docs or scripts.
 - [ ] No credentials, API keys, tokens, cookies, or private prompts are present.
 - [ ] Showcase media is intentional and sized for the target platform.
-- [ ] License choice is explicit before external publication.
+- [ ] License is MIT unless the maintainer intentionally changes it before publication.
 
 ## Verification
 
