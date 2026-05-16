@@ -1,0 +1,16 @@
+.DS_Store
+.omx/
+.codex/
+.env
+.env.*
+*.log
+*.tmp
+*.pyc
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+build/
+coverage/
+route-outputs.jsonl
+live-output.jsonl

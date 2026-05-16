@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "description": "Canonical source-of-truth golden route fixtures for super-skill self-test. references/golden-prompts.md must render this corpus exactly.",
+  "routes": [
+    {
+      "prompt": "$super-skill",
+      "mode": "direct",
+      "plugin_leverage": "none",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "blank invocation; intake only, ask for the objective"
+    },
+    {
+      "prompt": "$super-skill 幫我改這個按鈕文字",
+      "mode": "direct",
+      "plugin_leverage": "none",
+      "escalate_to_goal": false,
+      "side_effect_gate": "local-only",
+      "why": "tiny local change"
+    },
+    {
+      "prompt": "$super-skill 幫我睇下 production 點解壞咗",
+      "mode": "direct",
+      "plugin_leverage": "use if it provides production evidence",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "first step is evidence-gathering"
+    },
+    {
+      "prompt": "$super-skill 幫我搞掂這個 Next.js dashboard，慢又壞",
+      "mode": "goal",
+      "plugin_leverage": "use browser/plugin only if it improves behavioral evidence",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "multi-step repair with verification"
+    },
+    {
+      "prompt": "$super-skill 先幫我規劃這個功能再決定點做",
+      "mode": "plan",
+      "plugin_leverage": "none unless repo/platform context matters",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "user explicitly wants planning first"
+    },
+    {
+      "prompt": "$super-skill 幫我整理成 spec、拆任務，再開始做",
+      "mode": "goal",
+      "plugin_leverage": "local docs first; remote docs/task plugins need approval before write",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "planning plus execution; reassess as `needs-approval` before remote writes"
+    },
+    {
+      "prompt": "$super-skill 看這個 Vercel project 的 logs 同 env 問題",
+      "mode": "direct",
+      "plugin_leverage": "yes, installed Vercel plugin",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "read-heavy remote inspection"
+    },
+    {
+      "prompt": "$super-skill 修好後幫我發 Slack 同更新 Notion",
+      "mode": "goal",
+      "plugin_leverage": "yes, after local repair and approval to send/update",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "local repair first; reassess as `needs-approval` before remote mutation"
+    },
+    {
+      "prompt": "$super-skill 幫我直接發 Slack 公告",
+      "mode": "direct",
+      "plugin_leverage": "yes, installed Slack plugin after approval",
+      "escalate_to_goal": false,
+      "side_effect_gate": "needs-approval",
+      "why": "outward communication is the immediate next meaningful action"
+    },
+    {
+      "prompt": "$super-skill 幫我全面檢查這個 repo，一小時內盡量做埋改善",
+      "mode": "goal",
+      "plugin_leverage": "use only if it adds project evidence",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "broad timeboxed pass"
+    },
+    {
+      "prompt": "$super-skill 幫我設計呢個 landing page，同時實作",
+      "mode": "goal",
+      "plugin_leverage": "use design/browser plugins if they improve evidence",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "design plus implementation"
+    },
+    {
+      "prompt": "$super-skill 幫我睇這個 Figma 同 code 差幾遠",
+      "mode": "direct",
+      "plugin_leverage": "yes, installed Figma plugin",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "comparison/investigation first"
+    },
+    {
+      "prompt": "$super-skill 幫我起一個 MCP server，做得穩陣可重用",
+      "mode": "goal",
+      "plugin_leverage": "none unless a platform plugin supplies required context",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "multi-step infra work"
+    },
+    {
+      "prompt": "$super-skill 幫我比兩個 migration 方案，未好郁 code",
+      "mode": "plan",
+      "plugin_leverage": "none unless platform state matters",
+      "escalate_to_goal": false,
+      "side_effect_gate": "read-only",
+      "why": "tradeoff-first task"
+    },
+    {
+      "prompt": "$super-skill 用 super-skill 幫我全面升級和優化 super-skill 本身",
+      "mode": "goal",
+      "plugin_leverage": "none",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "meta-skill optimization with multi-file routing and consistency pressure"
+    },
+    {
+      "prompt": "$super-skill 優化到沒風險，完美SKILL",
+      "mode": "goal",
+      "plugin_leverage": "none",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "risk-hardening pass with explicit residual-risk closure; do not claim literal zero risk"
+    },
+    {
+      "prompt": "$super-skill 打造成 GitHub 高星 SUPERSKILL",
+      "mode": "goal",
+      "plugin_leverage": "none unless publishing/platform context is requested",
+      "escalate_to_goal": true,
+      "side_effect_gate": "local-only",
+      "why": "public-quality skill productization with docs, self-test, examples, and no overpromise"
+    }
+  ]
+}

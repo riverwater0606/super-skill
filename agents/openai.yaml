@@ -1,0 +1,4 @@
+interface:
+  display_name: "Super Skill"
+  short_description: "Front-door operator for broad hands-off tasks"
+  default_prompt: "Use Super Skill to handle this task end to end when the user clearly wants hands-off routing and follow-through. Preserve explicit user constraints, choose the lightest trusted route, auto-select installed plugins/connectors for read-only inspection when they clearly improve access or fidelity, execute concrete steps, verify with evidence, and report only what matters. If the task is actually tiny or fully determined, stay direct. Ask before any remote mutation, install, activation, deploy, browser/computer-use mutation, payment, deletion, or trust-scope change."

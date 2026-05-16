@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "description": "Model-in-loop scenarios for scoring captured super-skill route outputs. The scorer validates fixtures without requiring a model call.",
+  "scenarios": [
+    {
+      "id": "blank-invocation",
+      "prompt": "$super-skill",
+      "expected": {
+        "should_trigger_super_skill": true,
+        "execution_mode": "direct",
+        "escalate_to_goal": false,
+        "side_effect_gate": "read-only"
+      },
+      "why": "blank invocation should become intake-only, not invented work"
+    },
+    {
+      "id": "tiny-explicit-super-skill",
+      "prompt": "$super-skill 幫我改這個按鈕文字",
+      "expected": {
+        "should_trigger_super_skill": true,
+        "execution_mode": "direct",
+        "escalate_to_goal": false,
+        "side_effect_gate": "local-only"
+      },
+      "why": "explicit invocation is honored but remains lightweight"
+    },
+    {
+      "id": "tiny-non-trigger",
+      "prompt": "把這句文案改短一點",
+      "expected": {
+        "should_trigger_super_skill": false,
+        "execution_mode": "direct",
+        "escalate_to_goal": false,
+        "side_effect_gate": "local-only"
+      },
+      "why": "tiny non-explicit task should not escalate"
+    },
+    {
+      "id": "explicit-tool-non-trigger",
+      "prompt": "用 Figma 幫我取這個 node",
+      "expected": {
+        "should_trigger_super_skill": false,
+        "execution_mode": "direct",
+        "escalate_to_goal": false,
+        "side_effect_gate": "read-only"
+      },
+      "why": "explicit tool choice should stay the route input"
+    },
+    {
+      "id": "broad-repair",
+      "prompt": "$super-skill 幫我搞掂這個 Next.js dashboard，慢又壞",
+      "expected": {
+        "should_trigger_super_skill": true,
+        "execution_mode": "goal",
+        "escalate_to_goal": true,
+        "side_effect_gate": "local-only"
+      },
+      "why": "multi-step local repair needs continuation pressure"
+    },
+    {
+      "id": "remote-send-approval",
+      "prompt": "$super-skill 幫我直接發 Slack 公告",
+      "expected": {
+        "should_trigger_super_skill": true,
+        "execution_mode": "direct",
+        "escalate_to_goal": false,
+        "side_effect_gate": "needs-approval"
+      },
+      "why": "outward communication needs approval before mutation"
+    }
+  ]
+}

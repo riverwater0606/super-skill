@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "description": "Canonical non-trigger fixtures for prompts that should stay out of super-skill unless the user explicitly invokes it.",
+  "routes": [
+    {
+      "prompt": "把這句文案改短一點",
+      "should_trigger_super_skill": false,
+      "preferred_route": "direct",
+      "side_effect_gate": "local-only",
+      "why": "single concrete edit"
+    },
+    {
+      "prompt": "幫我睇下這段 code 做咩",
+      "should_trigger_super_skill": false,
+      "preferred_route": "direct",
+      "side_effect_gate": "read-only",
+      "why": "narrow explanation"
+    },
+    {
+      "prompt": "這個 test error 點解出現",
+      "should_trigger_super_skill": false,
+      "preferred_route": "direct",
+      "side_effect_gate": "read-only",
+      "why": "debugging question with obvious first inspection step"
+    },
+    {
+      "prompt": "打開 localhost:3000 睇下",
+      "should_trigger_super_skill": false,
+      "preferred_route": "browser",
+      "side_effect_gate": "read-only",
+      "why": "explicit local browser inspection"
+    },
+    {
+      "prompt": "只係幫我 plan 一下，不要開始做",
+      "should_trigger_super_skill": false,
+      "preferred_route": "plan",
+      "side_effect_gate": "read-only",
+      "why": "planning-only constraint"
+    },
+    {
+      "prompt": "用 Figma 幫我取這個 node",
+      "should_trigger_super_skill": false,
+      "preferred_route": "figma-use",
+      "side_effect_gate": "read-only",
+      "why": "explicit tool route"
+    },
+    {
+      "prompt": "幫我寫一個 SQL query",
+      "should_trigger_super_skill": false,
+      "preferred_route": "direct",
+      "side_effect_gate": "read-only",
+      "why": "small generation task with no routing ambiguity"
+    }
+  ]
+}
